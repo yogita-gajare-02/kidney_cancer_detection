@@ -1,0 +1,857 @@
+{% extends "base.html" %}
+
+{% block title %}Blood Report Prediction{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Header -->
+
+    <div class="text-center mb-5">
+
+        <h1 class="display-5 fw-bold text-danger">
+
+            <i class="fa-solid fa-vial-circle-check"></i>
+
+            AI Blood Report Analysis
+
+        </h1>
+
+        <p class="lead text-muted">
+
+            Enter the patient's blood parameters to predict the risk of Kidney Cancer
+            using our Machine Learning model.
+
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <!-- ================= LEFT PANEL ================= -->
+
+        <div class="col-lg-5">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-danger text-white">
+
+                    <h4>
+
+                        <i class="fa-solid fa-file-medical"></i>
+
+                        Patient Blood Report
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form method="POST">
+
+                        <h5 class="text-danger mb-3">
+
+                            Patient Information
+
+                        </h5>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+
+                                    Age
+
+                                </label>
+
+                                <input type="number"
+                                       class="form-control"
+                                       name="age"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+
+                                    Gender
+
+                                </label>
+
+                                <select class="form-select"
+                                        name="gender"
+                                        required>
+
+                                    <option value="">Select</option>
+
+                                    <option value="1">Male</option>
+
+                                    <option value="0">Female</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <hr>
+
+                        <h5 class="text-danger mb-3">
+
+                            Blood Parameters
+
+                        </h5>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>Hemoglobin (g/dL)</label>
+
+                                <input type="number"
+                                       step="0.1"
+                                       class="form-control"
+                                       name="hemoglobin"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>Creatinine (mg/dL)</label>
+
+                                <input type="number"
+                                       step="0.01"
+                                       class="form-control"
+                                       name="creatinine"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>Urea (mg/dL)</label>
+
+                                <input type="number"
+                                       step="0.1"
+                                       class="form-control"
+                                       name="urea"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>RBC (million/µL)</label>
+
+                                <input type="number"
+                                       step="0.01"
+                                       class="form-control"
+                                       name="rbc"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>WBC (/µL)</label>
+
+                                <input type="number"
+                                       class="form-control"
+                                       name="wbc"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label>Platelets (×10³/µL)</label>
+
+                                <input type="number"
+                                       class="form-control"
+                                       name="platelets"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-12 mb-4">
+
+                                <label>Blood Pressure (mmHg)</label>
+
+                                <input type="number"
+                                       class="form-control"
+                                       name="bloodpressure"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+                        <div class="d-grid">
+
+                            <button class="btn btn-danger btn-lg">
+
+                                <i class="fa-solid fa-brain"></i>
+
+                                Analyze Blood Report
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- Model Information -->
+
+            <div class="card shadow border-0 rounded-4 mt-4">
+
+                <div class="card-body">
+
+                    <h5 class="text-danger">
+
+                        <i class="fa-solid fa-microchip"></i>
+
+                        AI Model Details
+
+                    </h5>
+
+                    <hr>
+
+                    <table class="table table-borderless">
+
+                        <tr>
+
+                            <th>Model</th>
+
+                            <td>Machine Learning</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Algorithm</th>
+
+                            <td>Random Forest / ANN</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Accuracy</th>
+
+                            <td>92.80%</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Prediction</th>
+
+                            <td>Binary Classification</td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= RIGHT PANEL ================= -->
+
+        <div class="col-lg-7">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-dark text-white">
+
+                    <h4>
+
+                        <i class="fa-solid fa-robot"></i>
+
+                        AI BLOOD ANALYSIS RESULT
+
+                    </h4>
+
+                </div>
+
+                <div class="card-body text-center p-4">
+
+                    {% if prediction_text %}
+
+                    {% if "High Risk" in prediction_text %}
+
+<div class="alert alert-danger border-0 shadow">
+
+    <h2 class="fw-bold">
+
+        <i class="fa-solid fa-triangle-exclamation"></i>
+
+        High Risk of Kidney Cancer
+
+    </h2>
+
+    <p class="mb-0">
+
+        The AI model predicts a high probability of kidney cancer based on the entered blood parameters.
+
+    </p>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-success border-0 shadow">
+
+    <h2 class="fw-bold">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        Blood Report Appears Normal
+
+    </h2>
+
+    <p class="mb-0">
+
+        No significant abnormalities indicating kidney cancer were detected.
+
+    </p>
+
+</div>
+
+{% endif %}
+
+<!-- Confidence Circle -->
+
+<div class="my-4">
+
+    <div class="confidence-circle mx-auto">
+
+        <div class="circle-value">
+
+            {{ confidence }}%
+
+        </div>
+
+    </div>
+
+    <h4 class="text-danger mt-3">
+
+        AI Confidence Score
+
+    </h4>
+
+</div>
+
+<!-- Blood Analysis Details -->
+
+<div class="card border-0 shadow-sm mt-4">
+
+    <div class="card-header bg-danger text-white">
+
+        <h5 class="mb-0">
+
+            <i class="fa-solid fa-chart-column"></i>
+
+            Blood Analysis Summary
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered align-middle">
+
+            <tr>
+
+                <th width="40%">Prediction</th>
+
+                <td>{{ prediction_text }}</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Confidence</th>
+
+                <td>{{ confidence }}%</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Model Used</th>
+
+                <td>Machine Learning</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Algorithm</th>
+
+                <td>Random Forest / ANN</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Analysis Type</th>
+
+                <td>Blood Parameter Analysis</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Risk Level</th>
+
+                <td>
+
+                    {% if "High Risk" in prediction_text %}
+
+                    <span class="badge bg-danger fs-6">
+
+                        HIGH
+
+                    </span>
+
+                    {% else %}
+
+                    <span class="badge bg-success fs-6">
+
+                        LOW
+
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- Blood Parameters -->
+
+<div class="card border-0 shadow mt-4">
+
+    <div class="card-header bg-primary text-white">
+
+        <h5 class="mb-0">
+
+            <i class="fa-solid fa-droplet"></i>
+
+            Blood Parameters Entered
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <ul class="list-group">
+
+                    <li class="list-group-item">
+
+                        Hemoglobin :
+                        <strong>{{ request.form['hemoglobin'] }}</strong>
+
+                    </li>
+
+                    <li class="list-group-item">
+
+                        Creatinine :
+                        <strong>{{ request.form['creatinine'] }}</strong>
+
+                    </li>
+
+                    <li class="list-group-item">
+
+                        Urea :
+                        <strong>{{ request.form['urea'] }}</strong>
+
+                    </li>
+
+                    <li class="list-group-item">
+
+                        RBC :
+                        <strong>{{ request.form['rbc'] }}</strong>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <ul class="list-group">
+
+                    <li class="list-group-item">
+
+                        WBC :
+                        <strong>{{ request.form['wbc'] }}</strong>
+
+                    </li>
+
+                    <li class="list-group-item">
+
+                        Platelets :
+                        <strong>{{ request.form['platelets'] }}</strong>
+
+                    </li>
+
+                    <li class="list-group-item">
+
+                        Blood Pressure :
+                        <strong>{{ request.form['bloodpressure'] }}</strong>
+
+                    </li>
+
+                    <li class="list-group-item">
+
+                        Age :
+                        <strong>{{ request.form['age'] }}</strong>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Recommendation -->
+
+<div class="card shadow border-0 mt-4">
+
+    <div class="card-header bg-info text-white">
+
+        <h5 class="mb-0">
+
+            <i class="fa-solid fa-user-doctor"></i>
+
+            Medical Recommendation
+
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        {% if "High Risk" in prediction_text %}
+
+        <div class="alert alert-danger mb-0">
+
+            <ul class="mb-0">
+
+                <li>Consult a nephrologist immediately.</li>
+
+                <li>Further CT Scan or MRI is recommended.</li>
+
+                <li>Repeat blood investigations if advised.</li>
+
+                <li>Follow your doctor's treatment plan.</li>
+
+            </ul>
+
+        </div>
+
+        {% else %}
+
+        <div class="alert alert-success mb-0">
+
+            <ul class="mb-0">
+
+                <li>No immediate risk detected.</li>
+
+                <li>Maintain a healthy diet.</li>
+
+                <li>Drink sufficient water daily.</li>
+
+                <li>Continue regular medical checkups.</li>
+
+            </ul>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<!-- Action Buttons -->
+
+<div class="text-center mt-4">
+
+    <a href="{{ url_for('history') }}"
+       class="btn btn-outline-primary btn-lg me-2">
+
+        <i class="fa-solid fa-clock-rotate-left"></i>
+
+        Prediction History
+
+    </a>
+
+    <a href="{{ url_for('dashboard') }}"
+       class="btn btn-success btn-lg">
+
+        <i class="fa-solid fa-house"></i>
+
+        Dashboard
+
+    </a>
+
+</div>
+
+{% else %}
+
+<div class="py-5">
+
+    <div class="d-flex justify-content-center align-items-center"
+     style="height:420px;">
+
+    <img src="{{ url_for('static', filename='images/blood.png') }}"
+         class="img-fluid"
+          style="width:600px; height:400px;"
+         alt="Blood Report Analysis">
+
+</div>
+
+    <h3 class="text-danger">
+
+        AI Blood Analysis Ready
+
+    </h3>
+
+    <p class="text-muted">
+
+        Enter the patient's blood parameters and click
+        <strong>Analyze Blood Report</strong>
+        to receive an AI-powered prediction.
+
+    </p>
+
+</div>
+
+{% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= CUSTOM STYLE ================= -->
+
+<style>
+
+.card{
+    border-radius:20px;
+    transition:0.35s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+}
+
+/* Confidence Circle */
+
+.confidence-circle{
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:50%;
+
+    background:conic-gradient(
+        #dc3545 calc({{ confidence|default(0) }} * 1%),
+        #e9ecef 0
+    );
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:auto;
+
+    animation:zoomIn 1.2s ease;
+
+}
+
+.circle-value{
+
+    width:140px;
+
+    height:140px;
+
+    background:#fff;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:32px;
+
+    font-weight:bold;
+
+    color:#dc3545;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.20);
+
+}
+
+/* Form Controls */
+
+.form-control,
+.form-select{
+
+    border-radius:12px;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    box-shadow:0 0 15px rgba(220,53,69,.25);
+
+    border-color:#dc3545;
+
+}
+
+/* Button */
+
+.btn-danger{
+
+    border-radius:12px;
+
+    padding:12px;
+
+}
+
+/* Tables */
+
+.table th{
+
+    background:#f8f9fa;
+
+}
+
+/* List */
+
+.list-group-item{
+
+    font-weight:500;
+
+}
+
+/* Animation */
+
+@keyframes zoomIn{
+
+    from{
+
+        transform:scale(.5);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+/* Responsive */
+
+@media(max-width:992px){
+
+.confidence-circle{
+
+width:140px;
+
+height:140px;
+
+}
+
+.circle-value{
+
+width:105px;
+
+height:105px;
+
+font-size:24px;
+
+}
+
+}
+
+</style>
+
+<!-- ================= OPTIONAL SCRIPT ================= -->
+
+<script>
+
+// Automatically scroll to result after prediction
+
+{% if prediction_text %}
+
+window.onload=function(){
+
+document.querySelector(".confidence-circle").scrollIntoView({
+
+behavior:"smooth",
+
+block:"center"
+
+});
+
+}
+
+{% endif %}
+
+</script>
+
+{% endblock %}

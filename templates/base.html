@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}KidneyAI{% endblock %}</title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Custom CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow fixed-top">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="{{ url_for('home') }}">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            KidneyAI
+
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="navbarNav">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{{ url_for('home') }}">
+
+                        <i class="fa-solid fa-house"></i>
+
+                        Home
+
+                    </a>
+
+                </li>
+
+                {% if session.get('user') %}
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{{ url_for('dashboard') }}">
+
+                        <i class="fa-solid fa-gauge-high"></i>
+
+                        Dashboard
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{{ url_for('ctscan') }}">
+
+                        <i class="fa-solid fa-x-ray"></i>
+
+                        CT Scan
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{{ url_for('blood') }}">
+
+                        <i class="fa-solid fa-vial"></i>
+
+                        Blood Report
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{{ url_for('history') }}">
+
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+
+                        History
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{{ url_for('analytics') }}">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        Analytics
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{{ url_for('profile') }}">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        Profile
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{{ url_for('about') }}">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        About
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{{ url_for('contact') }}">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        Contact
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item ms-lg-3">
+
+                    <a class="btn btn-light text-primary fw-semibold"
+                       href="{{ url_for('logout') }}">
+
+                        <i class="fa-solid fa-right-from-bracket"></i>
+
+                        Logout
+
+                    </a>
+
+                </li>
+
+                {% else %}
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{{ url_for('about') }}">
+
+                        About
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="{{ url_for('contact') }}">
+
+                        Contact
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item ms-lg-3">
+
+                    <a class="btn btn-light text-primary fw-semibold"
+                       href="{{ url_for('login') }}">
+
+                        Login
+
+                    </a>
+
+                </li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- ===================== PAGE CONTENT ===================== -->
+
+<div class="container-fluid" style="margin-top:90px; min-height:75vh;">
+
+    <!-- Flash Messages -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+    <div class="container mt-3">
+
+        {% for category, message in messages %}
+
+        <div class="alert alert-{{ category }} alert-dismissible fade show">
+
+            {{ message }}
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"></button>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    {% endwith %}
+
+    {% block content %}
+
+    {% endblock %}
+
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+
+<footer class="bg-dark text-white mt-5">
+
+    <div class="container py-5">
+
+        <div class="row">
+
+            <div class="col-lg-4">
+
+                <h4>
+
+                    <i class="fa-solid fa-heart-pulse"></i>
+
+                    KidneyAI
+
+                </h4>
+
+                <p class="mt-3">
+
+                    AI-Based Kidney Cancer Detection System
+                    using Deep Learning and Machine Learning.
+
+                </p>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <h5>
+
+                    Quick Links
+
+                </h5>
+
+                <ul class="list-unstyled mt-3">
+
+                    <li><a class="text-white text-decoration-none" href="{{ url_for('dashboard') }}">Dashboard</a></li>
+
+                    <li><a class="text-white text-decoration-none" href="{{ url_for('ctscan') }}">CT Scan</a></li>
+
+                    <li><a class="text-white text-decoration-none" href="{{ url_for('blood') }}">Blood Report</a></li>
+
+                    <li><a class="text-white text-decoration-none" href="{{ url_for('history') }}">Prediction History</a></li>
+
+                    <li><a class="text-white text-decoration-none" href="{{ url_for('analytics') }}">Analytics</a></li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <h5>
+
+                    Technologies
+
+                </h5>
+
+                <ul class="list-unstyled mt-3">
+
+                    <li>✔ Python Flask</li>
+
+                    <li>✔ TensorFlow CNN</li>
+
+                    <li>✔ Scikit-Learn</li>
+
+                    <li>✔ MySQL Database</li>
+
+                    <li>✔ Bootstrap 5</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="text-center">
+
+            © 2026 KidneyAI | AI-Based Kidney Cancer Detection System
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- Bootstrap -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JS -->
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction History{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Heading -->
+
+    <div class="text-center mb-5">
+
+        <h2 class="fw-bold text-primary">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            Prediction History
+        </h2>
+
+        <p class="text-muted">
+            View all your previous Kidney Cancer AI predictions.
+        </p>
+
+    </div>
+
+    <!-- Search Card -->
+
+    <div class="card shadow border-0 rounded-4 mb-4">
+
+        <div class="card-body">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-6 mb-3 mb-md-0">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="form-control"
+                        placeholder="Search Prediction..."
+                    >
+
+                </div>
+
+                <div class="col-md-6 text-md-end">
+
+                    <span class="badge bg-primary fs-6 p-3">
+
+                        Total Records :
+                        {{ records|length }}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Table Card -->
+
+    <div class="card shadow border-0 rounded-4">
+
+        <div class="card-header bg-primary text-white">
+
+            <h5 class="mb-0">
+
+                <i class="fa-solid fa-file-waveform"></i>
+
+                Prediction Records
+
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if records %}
+
+            <div class="table-responsive">
+
+                <table
+                    class="table table-hover align-middle"
+                    id="historyTable"
+                >
+
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Prediction Type</th>
+
+                            <th>Prediction Result</th>
+
+                            <th width="180">Confidence</th>
+
+                            <th>Date</th>
+
+                            <th class="text-center">Download</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for row in records %}
+
+                        <tr>
+
+                            <!-- Serial Number -->
+
+                            <td>
+
+                                {{ loop.index }}
+
+                            </td>
+
+                            <!-- Prediction Type -->
+
+                            <td>
+
+                                {% if row[1] == "CT Scan" %}
+
+                                <span class="badge bg-info">
+
+                                    <i class="fa-solid fa-x-ray"></i>
+
+                                    CT Scan
+
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge bg-success">
+
+                                    <i class="fa-solid fa-vial"></i>
+
+                                    Blood Report
+
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <!-- Prediction Result -->
+
+                            <td>
+
+                                {% if "Detected" in row[2] or "Risk" in row[2] %}
+
+                                <span class="badge bg-danger">
+
+                                    {{ row[2] }}
+
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge bg-success">
+
+                                    {{ row[2] }}
+
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <!-- Confidence -->
+
+                            <td>
+
+                                <div class="progress" style="height:22px;">
+
+                                    <div
+                                        class="progress-bar bg-primary"
+                                        role="progressbar"
+                                        style="width: {{ row[3] }}%;"
+                                    >
+
+                                        {{ row[3] }}%
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <!-- Date -->
+
+                            <td>
+
+                                {{ row[4] }}
+
+                            </td>
+
+                            <!-- Download PDF -->
+
+                            <td class="text-center">
+
+                                <a
+                                    href="{{ url_for('download_report', id=row[0]) }}"
+                                    class="btn btn-sm btn-outline-primary"
+                                >
+
+                                    <i class="fa-solid fa-download"></i>
+
+                                    PDF
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <!-- Empty History -->
+
+            <div class="text-center py-5">
+
+                <i
+                    class="fa-solid fa-folder-open text-secondary"
+                    style="font-size:80px;"
+                ></i>
+
+                <h3 class="mt-4">
+
+                    No Prediction History Found
+
+                </h3>
+
+                <p class="text-muted">
+
+                    Start predicting CT Scan or Blood Report to build your history.
+
+                </p>
+
+                <a
+                    href="{{ url_for('dashboard') }}"
+                    class="btn btn-primary"
+                >
+
+                    <i class="fa-solid fa-house"></i>
+
+                    Back to Dashboard
+
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Search Script -->
+
+<script>
+
+document.getElementById("searchInput").addEventListener("keyup", function () {
+
+    let filter = this.value.toUpperCase();
+
+    let table = document.getElementById("historyTable");
+
+    if (!table) return;
+
+    let tr = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < tr.length; i++) {
+
+        let td = tr[i].getElementsByTagName("td");
+
+        let found = false;
+
+        for (let j = 0; j < td.length; j++) {
+
+            if (td[j]) {
+
+                let txt = td[j].textContent || td[j].innerText;
+
+                if (txt.toUpperCase().indexOf(filter) > -1) {
+
+                    found = true;
+
+                }
+
+            }
+
+        }
+
+        tr[i].style.display = found ? "" : "none";
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+
+{% block title %}Register | Kidney Cancer Detection{% endblock %}
+
+{% block content %}
+
+<section class="login-page">
+
+<div class="container">
+
+<div class="row justify-content-center align-items-center">
+
+    <!-- Left Side Image -->
+    <div class="col-lg-6 d-none d-lg-block">
+
+        <img src="{{ url_for('static', filename='images/register.png') }}"
+             class="img-fluid rounded shadow">
+
+    </div>
+
+    <!-- Register Card -->
+    <div class="col-lg-5">
+
+        <div class="login-card fade-up">
+
+            <div class="text-center mb-4">
+
+                <i class="fa-solid fa-user-plus fa-4x text-primary"></i>
+
+                <h2>Create Account</h2>
+
+                <p class="text-muted">
+                    Register to access Kidney AI
+                </p>
+
+            </div>
+
+            <form method="POST">
+
+                <div class="mb-3">
+
+                    <label class="form-label">Full Name</label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+
+                        <input
+                            type="text"
+                            name="username"
+                            class="form-control"
+                            placeholder="Enter Full Name"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Email Address</label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-envelope"></i>
+                        </span>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="form-control"
+                            placeholder="Enter Email"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Password</label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-control"
+                            placeholder="Enter Password"
+                            required>
+
+                        <button
+                            class="btn btn-outline-secondary"
+                            type="button"
+                            onclick="togglePassword('password')">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Confirm Password</label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            class="form-control"
+                            placeholder="Confirm Password"
+                            required>
+
+                        <button
+                            class="btn btn-outline-secondary"
+                            type="button"
+                            onclick="togglePassword('confirm_password')">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button
+                    class="btn btn-primary w-100">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Register
+
+                </button>
+
+            </form>
+
+            <hr>
+
+            <div class="text-center">
+
+                Already have an account?
+
+                <a href="/login">
+
+                    Login Here
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+function togglePassword(id){
+
+let field=document.getElementById(id);
+
+if(field.type==="password")
+field.type="text";
+else
+field.type="password";
+
+}
+
+</script>
+
+{% endblock %}

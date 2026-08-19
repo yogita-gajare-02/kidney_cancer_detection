@@ -1,0 +1,410 @@
+{% extends "base.html" %}
+
+{% block title %}AI Analytics Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold text-primary">
+            <i class="fa-solid fa-chart-line"></i>
+            AI Model Performance Dashboard
+        </h1>
+
+        <p class="text-muted">
+            Performance analysis of the CNN CT Scan model and Blood Report Machine Learning model.
+        </p>
+
+    </div>
+
+    <!-- Statistics Cards -->
+
+    <div class="row g-4">
+
+        <div class="col-lg-3">
+
+            <div class="card shadow border-0 rounded-4 text-center p-4">
+
+                <i class="fa-solid fa-bullseye fa-3x text-primary mb-3"></i>
+
+                <h2>{{ metrics.cnn_accuracy }}%</h2>
+
+                <p class="text-muted">CNN Accuracy</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3">
+
+            <div class="card shadow border-0 rounded-4 text-center p-4">
+
+                <i class="fa-solid fa-heart-pulse fa-3x text-success mb-3"></i>
+
+                <h2>{{ metrics.blood_accuracy }}%</h2>
+
+                <p class="text-muted">Blood Model Accuracy</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3">
+
+            <div class="card shadow border-0 rounded-4 text-center p-4">
+
+                <i class="fa-solid fa-check-circle fa-3x text-warning mb-3"></i>
+
+                <h2>{{ metrics.precision }}%</h2>
+
+                <p class="text-muted">Precision</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3">
+
+            <div class="card shadow border-0 rounded-4 text-center p-4">
+
+                <i class="fa-solid fa-chart-simple fa-3x text-danger mb-3"></i>
+
+                <h2>{{ metrics.recall }}%</h2>
+
+                <p class="text-muted">Recall</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Charts -->
+
+    <div class="row mt-5">
+
+        <!-- Accuracy Comparison -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow border-0 rounded-4">
+
+                <div class="card-header bg-primary text-white">
+
+                    Accuracy Comparison
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="accuracyChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Performance Metrics (20% Smaller) -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow border-0 rounded-4">
+
+                <div class="card-header bg-success text-white">
+
+                    Performance Metrics
+
+                </div>
+
+                <div class="card-body text-center">
+
+                    <canvas id="metricChart"
+                            style="width:80%; height:80%; margin:auto;">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Training Graphs -->
+
+    <div class="row mt-5">
+
+        <div class="col-lg-6">
+
+            <div class="card shadow rounded-4">
+
+                <div class="card-header bg-primary text-white">
+
+                    CNN Accuracy Graph
+
+                </div>
+
+                <div class="card-body text-center">
+
+                    <img src="{{ accuracy_graph }}"
+                         class="img-fluid rounded shadow">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="card shadow rounded-4">
+
+                <div class="card-header bg-danger text-white">
+
+                    CNN Loss Graph
+
+                </div>
+
+                <div class="card-body text-center">
+
+                    <img src="{{ loss_graph }}"
+                         class="img-fluid rounded shadow">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Confusion Matrix (50% Smaller) -->
+
+    <div class="card shadow rounded-4 mt-5">
+
+        <div class="card-header bg-dark text-white">
+
+            Confusion Matrix
+
+        </div>
+
+        <div class="card-body text-center">
+
+            <img src="{{ confusion_graph }}"
+                 class="img-fluid rounded shadow"
+                 style="max-width:600px; width:80%; height:auto;  margin-left:250px;">
+
+        </div>
+
+    </div>
+
+    <!-- AI Summary -->
+
+    <div class="card shadow rounded-4 mt-5">
+
+        <div class="card-header bg-info text-white">
+
+            AI Model Summary
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>Feature</th>
+
+                        <th>CNN Model</th>
+
+                        <th>Blood ML Model</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>Algorithm</td>
+
+                        <td>Convolutional Neural Network (CNN)</td>
+
+                        <td>Random Forest</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Input</td>
+
+                        <td>CT Scan Image</td>
+
+                        <td>Blood Parameters</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Prediction</td>
+
+                        <td>Kidney Cancer Detection</td>
+
+                        <td>Cancer Risk Analysis</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Accuracy</td>
+
+                        <td>{{ metrics.cnn_accuracy }}%</td>
+
+                        <td>{{ metrics.blood_accuracy }}%</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Chart.js -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+// Accuracy Chart
+
+new Chart(document.getElementById('accuracyChart'), {
+
+    type: 'bar',
+
+    data: {
+
+        labels: ['CNN', 'Blood ML'],
+
+        datasets: [{
+
+            label: 'Accuracy (%)',
+
+            data: [
+
+                {{ metrics.cnn_accuracy }},
+
+                {{ metrics.blood_accuracy }}
+
+            ],
+
+            backgroundColor: [
+
+                '#0d6efd',
+
+                '#198754'
+
+            ],
+
+            borderRadius: 10
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                display: false
+
+            }
+
+        },
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true,
+
+                max: 100
+
+            }
+
+        }
+
+    }
+
+});
+
+// Performance Chart
+
+new Chart(document.getElementById('metricChart'), {
+
+    type: 'radar',
+
+    data: {
+
+        labels: [
+
+            'Precision',
+
+            'Recall',
+
+            'F1 Score'
+
+        ],
+
+        datasets: [{
+
+            label: 'Performance',
+
+            data: [
+
+                {{ metrics.precision }},
+
+                {{ metrics.recall }},
+
+                {{ metrics.f1_score }}
+
+            ],
+
+            backgroundColor: 'rgba(25,135,84,0.2)',
+
+            borderColor: '#198754',
+
+            pointBackgroundColor: '#198754'
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: true
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

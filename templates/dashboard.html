@@ -1,0 +1,272 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Kidney Cancer Detection{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-bg">
+
+    <div class="dashboard-overlay">
+<div class="container py-5">
+
+    <!-- Welcome Section -->
+    <div class="dashboard-header fade-up">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-8">
+
+                <h2>
+                    <i class="fa-solid fa-user-doctor text-primary"></i>
+                    Welcome, {{ user }}
+                </h2>
+
+                <p class="text-muted mt-2">
+                    AI-powered Kidney Cancer Detection using CT Scan Analysis
+                    and Blood Report Prediction.
+                </p>
+
+            </div>
+
+            <div class="col-md-4 text-end">
+
+                <a href="/logout" class="btn btn-danger">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Dashboard Cards -->
+
+    <div class="row g-4 mt-3">
+
+        <!-- CT Scan -->
+
+        <div class="col-lg-4">
+
+            <div class="dashboard-card">
+
+                <i class="fa-solid fa-x-ray"></i>
+
+                <h4>CT Scan Detection</h4>
+
+                <p class="text-muted">
+
+                    Upload kidney CT scan images and
+                    detect kidney cancer using
+                    Deep Learning (CNN).
+
+                </p>
+
+                <a href="/ctscan" class="btn btn-primary w-100">
+
+                    Open Module
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Blood Report -->
+
+        <div class="col-lg-4">
+
+            <div class="dashboard-card">
+
+                <i class="fa-solid fa-vial"></i>
+
+                <h4>Blood Report Analysis</h4>
+
+                <p class="text-muted">
+
+                    Predict kidney cancer using
+                    blood parameters with
+                    Machine Learning.
+
+                </p>
+
+                <a href="/blood" class="btn btn-success w-100">
+
+                    Open Module
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Analytics -->
+
+        <div class="col-lg-4">
+
+            <div class="dashboard-card">
+
+                <i class="fa-solid fa-chart-column"></i>
+
+                <h4>Performance Analysis</h4>
+
+                <p class="text-muted">
+
+                    View model accuracy,
+                    precision,
+                    recall,
+                    confusion matrix,
+                    and training graphs.
+
+                </p>
+
+                <a href="/analytics" class="btn btn-warning w-100">
+
+                    View Analytics
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="row mt-5 g-4">
+
+        <div class="col-md-3">
+
+            <div class="analytics-card text-center">
+
+                <h3 class="text-primary">95%</h3>
+
+                <p>CT Scan Accuracy</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="analytics-card text-center">
+
+                <h3 class="text-success">92%</h3>
+
+                <p>Blood Report Accuracy</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="analytics-card text-center">
+
+                <h3 class="text-danger">2</h3>
+
+                <p>AI Models</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="analytics-card text-center">
+
+                <h3 class="text-warning">24×7</h3>
+
+                <p>Availability</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Information Section -->
+
+    <div class="analytics-card mt-5">
+
+        <h4>
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            System Information
+
+        </h4>
+
+        <hr>
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <ul>
+
+                    <li>Deep Learning Model (CNN)</li>
+
+                    <li>Machine Learning Model (Random Forest)</li>
+
+                    <li>Flask Web Application</li>
+
+                    <li>MySQL Database</li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <ul>
+
+                    <li>Secure User Login</li>
+
+                    <li>CT Scan Upload</li>
+
+                    <li>Blood Report Prediction</li>
+
+                    <li>Interactive Analytics Dashboard</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="row justify-content-center">
+
+    <div class="col-lg-4 col-md-5 mb-4">
+
+        <div class="history-card">
+
+            <div class="history-icon">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+
+            <h3>Prediction History</h3>
+
+            <p>
+                View all your previous CT Scan and Blood Report
+                predictions.
+            </p>
+
+            <a href="{{ url_for('history') }}" class="history-btn">
+                View History
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+ </div>
+
+</div>
+{% endblock %}
